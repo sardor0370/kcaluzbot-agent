@@ -1,20 +1,41 @@
-"""Joylash: Cloudinary (vaqtincha havola) -> Instagram Reels + Story -> Telegram kanal."""
-import hashlib, os, time, requests
-from common import tg
+"""Joylash: GitHub Pages (video havolasi) -> Instagram Reels + Story -> Telegram kanal."""
+import os, pathlib, shutil, subprocess, time, requests
+from common import tg, ROOT
 
 IG = "https://graph.instagram.com/v21.0"
 
 
 def cloudinary_upload(path, public_id):
-    cloud, key, secret = os.environ["CLD_CLOUD"], os.environ["CLD_KEY"], os.environ["CLD_SECRET"]
-    ts = str(int(time.time()))
-    sig = hashlib.sha1(f"public_id={public_id}&timestamp={ts}{secret}".encode()).hexdigest()
-    with open(path, "rb") as f:
-        r = requests.post(f"https://api.cloudinary.com/v1_1/{cloud}/video/upload",
-                          data={"api_key": key, "timestamp": ts, "public_id": public_id, "signature": sig},
-                          files={"file": f}, timeout=600)
-    r.raise_for_status()
-    return r.json()["secure_url"]
+    """Nomi eski, lekin endi video GitHub Pages orqali ochiq havolaga chiqadi."""
+    owner, name = os.environ["GITHUB_REPOSITORY"].split("/")
+    docs = ROOT / "docs"
+    docs.mkdir(exist_ok=True)
+    fn = f"{public_id}.mp4"
+    shutil.copy(path, docs / fn)
+    for f in sorted(docs.glob("kcal_*.mp4"))[:-3]:
+        f.unlink()
+    (docs / ".nojekyll").write_text("")
+
+    def git(*a, check=True):
+        return subprocess.run(["git", *a], check=check, cwd=ROOT)
+
+    git("config", "user.name", "kcaluzbot-agent")
+    git("config", "user.email", "agent@users.noreply.github.com")
+    git("add", "-A", "docs")
+    if git("diff", "--cached", "--quiet", check=False).returncode != 0:
+        git("commit", "-m", f"video {public_id}")
+        git("pull", "--rebase")
+        git("push")
+    url = f"https://{owner}.github.io/{name}/{fn}"
+    for _ in range(45):
+        try:
+            r = requests.head(url, timeout=20, allow_redirects=True)
+            if r.status_code == 200 and "video" in r.headers.get("content-type", ""):
+                return url
+        except Exception:
+            pass
+        time.sleep(10)
+    raise RuntimeError(f"Video havolasi ochilmadi: {url} (Settings -> Pages yoqilganmi?)")
 
 
 def _ig(method, path, **params):
@@ -33,7 +54,7 @@ def ig_publish(video_url, caption=None, story=False):
     else:
         c = _ig("POST", f"{uid}/media", media_type="REELS", video_url=video_url, caption=caption or "", share_to_feed="true")
     cid = c["id"]
-    for _ in range(40):                      # video qayta ishlanishini kutamiz (~5 daqiqagacha)
+    for _ in range(40):
         st = _ig("GET", cid, fields="status_code,status")
         if st.get("status_code") == "FINISHED":
             break
