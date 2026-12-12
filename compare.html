@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>KcalUzbot - Taqqoslash shabloni</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --bg-0:#060a10; --bg-1:#10202a; --lime:#b8ff3d; --orange:#ff8a3d; --text:#f5f8ff; --muted:#9fb0c4;
+    --font:"Inter","Helvetica Neue","Segoe UI",system-ui,Arial,sans-serif;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { width:100%; height:100%; background:#000; overflow:hidden; }
+  #root { position:absolute; left:0; top:0; width:1080px; height:1920px; transform-origin:0 0; overflow:hidden;
+          background:radial-gradient(ellipse at 50% 46%, var(--bg-1) 0%, var(--bg-0) 72%); font-family:var(--font); color:var(--text); }
+  #glow { position:absolute; inset:0; }
+  #stage { position:absolute; inset:0; perspective:1900px; perspective-origin:50% 50%; }
+  #world { position:absolute; left:50%; top:1310px; width:0; height:0; transform-style:preserve-3d; }
+  .abs { position:absolute; transform-style:preserve-3d; }
+  #floor { left:-1500px; top:0; width:3000px; height:3000px; transform:rotateX(90deg); transform-origin:50% 0;
+           background-image:linear-gradient(rgba(184,255,61,.22) 2px,transparent 2px),linear-gradient(90deg,rgba(184,255,61,.22) 2px,transparent 2px);
+           background-size:150px 150px;
+           -webkit-mask-image:radial-gradient(closest-side,#000 15%,transparent 100%); mask-image:radial-gradient(closest-side,#000 15%,transparent 100%); }
+  .shadow { width:380px; height:380px; left:-190px; top:-190px; border-radius:50%; transform:rotateX(90deg);
+            background:radial-gradient(closest-side,rgba(0,0,0,.8),rgba(0,0,0,0)); }
+  .face { position:absolute; backface-visibility:hidden; border-radius:6px;
+          box-shadow:inset 0 0 0 2px rgba(255,255,255,.22), inset 0 0 50px rgba(255,255,255,.10); }
+  .face::after { content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+                 background:linear-gradient(180deg,rgba(255,255,255,.28),transparent 35%,rgba(0,0,0,.18)); }
+  .bill { position:absolute; left:0; top:0; width:0; height:0; }
+  .bill > div { position:absolute; transform:translate(-50%,-50%); text-align:center; white-space:nowrap; }
+  .num { font-size:128px; font-weight:900; letter-spacing:-.04em; line-height:1; }
+  .unit { font-size:44px; font-weight:700; color:var(--muted); letter-spacing:.04em; margin-top:2px; }
+  .nm { font-size:64px; font-weight:800; letter-spacing:-.01em; }
+  .dot { width:8px; height:8px; left:-4px; top:-4px; border-radius:50%; background:#fff; }
+
+  #head { position:absolute; left:70px; right:70px; top:210px; text-align:center; }
+  #hook { font-size:112px; font-weight:900; letter-spacing:-.035em; line-height:1.02; }
+  #hook .w { display:inline-block; will-change:transform,opacity,filter; margin:0 .12em; }
+  #hook .acc { color:var(--lime); }
+  #sub { margin-top:26px; font-size:44px; font-weight:600; color:var(--muted); }
+  #chip { position:absolute; left:50%; top:585px; transform:translate(-50%,0); padding:22px 48px; border-radius:100px; font-size:60px; font-weight:900;
+          background:var(--lime); color:#0b1400; white-space:nowrap; box-shadow:0 0 60px rgba(184,255,61,.55); }
+  #cap { position:absolute; left:80px; right:80px; top:1540px; text-align:center; font-size:56px; font-weight:800; line-height:1.18; letter-spacing:-.01em;
+         text-shadow:0 4px 24px rgba(0,0,0,.85); }
+  #cap span { background:rgba(6,10,16,.55); padding:2px 14px; border-radius:14px; -webkit-box-decoration-break:clone; box-decoration-break:clone; }
+  #cta { position:absolute; left:60px; right:60px; top:560px; text-align:center; }
+  #cta .l1 { font-size:84px; white-space:nowrap; font-weight:900; letter-spacing:-.035em; line-height:1.05; }
+  #cta .l1 b { color:var(--lime); }
+  #cta .w { display:inline-block; margin:0 .14em; } #cta .w.acc { color:var(--lime); }
+  #cta .l2 { margin-top:30px; font-size:46px; font-weight:600; color:var(--muted); }
+  #pill { display:inline-block; margin-top:52px; padding:30px 66px; border-radius:110px; font-size:70px; font-weight:900; background:var(--lime); color:#0b1400;
+          box-shadow:0 0 80px rgba(184,255,61,.5); }
+  #dim { position:absolute; inset:0; background:rgba(6,10,16,.94); opacity:0; pointer-events:none; }
+  #vignette { position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse at center,transparent 52%,rgba(0,0,0,.6) 100%); }
+  #fade { position:absolute; inset:0; background:#000; pointer-events:none; }
+</style>
+</head>
+<body>
+<div id="root">
+  <div id="glow"></div>
+  <div id="stage"><div id="world">
+    <div class="abs" id="floor"></div>
+    <div class="abs" id="dust"></div>
+    <div class="abs" id="bars"></div>
+  </div></div>
+  <div id="dim"></div>
+  <div id="vignette"></div>
+  <div id="head"><div id="hook"></div><div id="sub"></div></div>
+  <div id="chip"></div>
+  <div id="cta"><div class="l1"></div><div class="l2"></div><div id="pill"></div></div>
+  <div id="cap"><span></span></div>
+  <div id="fade"></div>
+</div>
+
+<script>
+/* ============================== ENGINE ============================== */
+const E = (() => {
+  const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)); const lerp=(a,b,t)=>a+(b-a)*t;
+  const ease={ linear:x=>x, inOutSine:x=>-(Math.cos(Math.PI*x)-1)/2, outCubic:x=>1-Math.pow(1-x,3),
+    inOutCubic:x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, outQuart:x=>1-Math.pow(1-x,4), outExpo:x=>x===1?1:1-Math.pow(2,-10*x),
+    outBack:x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);} };
+  const seg=(t,a,b,fn=ease.inOutCubic)=>fn(clamp((t-a)/(b-a)));
+  const rng=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  return { clamp, lerp, ease, seg, rng };
+})();
+
+/* ============================== DATA (agent shu blokni almashtiradi) ============================== */
+/*DATA_START*/
+const DATA = {
+  hook: "Osh yoki *Lag'mon?*",
+  sub: "Qaysi birida kaloriya ko'proq?",
+  a: { name: "Osh", kcal: 350, color: "#ff8a3d" },
+  b: { name: "Lag'mon", kcal: 520, color: "#b8ff3d" },
+  chip: "Farq: 170 kcal",
+  ctaTitle: "Ovqatingni *rasmga ol*",
+  ctaSub: "Kaloriyasini bot o'zi hisoblaydi",
+  ctaPill: "@KcalUzbot",
+  duration: 16,
+  captions: [
+    { t0: 0.6, t1: 3.0, text: "Osh yoki lag'mon?" },
+    { t0: 3.0, t1: 5.8, text: "Osh: taxminan 350 kcal" },
+    { t0: 5.8, t1: 8.8, text: "Lag'mon: taxminan 520 kcal" },
+    { t0: 9.0, t1: 12.0, text: "Lag'mon 170 kcal ko'proq!" },
+    { t0: 12.2, t1: 13.4, text: "Porsiya hajmi muhim" }
+  ]
+};
+/*DATA_END*/
+window.__DURATION = DATA.duration; window.__FPS = 30;
+
+/* ============================== VEKTOR ============================== */
+const deg = r => r*180/Math.PI;
+function rot(v,rx,ry,rz){ let [x,y,z]=v,c,s;
+  c=Math.cos(rz);s=Math.sin(rz);[x,y]=[x*c-y*s,x*s+y*c];
+  c=Math.cos(ry);s=Math.sin(ry);[x,z]=[x*c+z*s,-x*s+z*c];
+  c=Math.cos(rx);s=Math.sin(rx);[y,z]=[y*c-z*s,y*s+z*c]; return [x,y,z]; }
+const LIGHT = (()=>{const v=[-0.45,-0.85,0.5],l=Math.hypot(...v);return v.map(x=>x/l);})();
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const $ = id => document.getElementById(id);
+
+/* ============================== DOM ============================== */
+const W = 240, MAXH = 380;
+const maxK = Math.max(DATA.a.kcal, DATA.b.kcal);
+const NORMALS = { front:[0,0,1], back:[0,0,-1], right:[1,0,0], left:[-1,0,0], top:[0,-1,0] };
+
+function mkBar(spec, x, startT) {
+  const g = document.createElement("div"); g.className = "abs"; $("bars").appendChild(g);
+  const sh = document.createElement("div"); sh.className = "abs shadow"; g.appendChild(sh);
+  const body = document.createElement("div"); body.className = "abs"; g.appendChild(body);
+  const faces = {};
+  for (const k of Object.keys(NORMALS)) {
+    const f = document.createElement("div"); f.className = "face";
+    f.style.background = `linear-gradient(150deg, ${spec.color}, ${spec.color} 55%, #00000066)`;
+    f.style.width = W + "px"; body.appendChild(f); faces[k] = f;
+  }
+  const bill = document.createElement("div"); bill.className = "bill"; g.appendChild(bill);
+  bill.innerHTML = `<div class="top"><div class="num"></div><div class="unit">kcal</div></div><div class="nm" style="color:${spec.color}">${spec.name}</div>`;
+  return { spec, x, startT, g, sh, body, faces, bill,
+           num: bill.querySelector(".num"), topEl: bill.querySelector(".top"), nmEl: bill.querySelector(".nm") };
+}
+const barA = mkBar(DATA.a, -220, 2.8);
+const barB = mkBar(DATA.b,  220, 5.4);
+barA.num.style.color = DATA.a.color; barB.num.style.color = DATA.b.color;
+const winner = DATA.a.kcal >= DATA.b.kcal ? barA : barB;
+
+const R = E.rng(11);
+const dust = Array.from({length:80},()=>{ const el=document.createElement("div"); el.className="abs dot"; $("dust").appendChild(el);
+  return { el, x:(R()-.5)*2600, y:(R()-.5)*2200, z:(R()-.5)*1800, sp:10+R()*26, a:.15+R()*.5, s:.6+R()*1.5, ph:R()*6.28 }; });
+
+/* matn: *bold* qismlar accent rangda; so'zma-so'z */
+function words(el, str) {
+  const out = []; let acc = false;
+  str.split(/(\*)/).forEach(part => { if (part === "*") { acc = !acc; return; }
+    part.split(" ").filter(Boolean).forEach(w => { const s=document.createElement("span"); s.className="w"+(acc?" acc":""); s.textContent=w; el.appendChild(s); out.push(s); }); });
+  return out;
+}
+if (DATA.hookSize) $("hook").style.fontSize = DATA.hookSize + "px";
+const hookW = words($("hook"), DATA.hook);
+$("sub").textContent = DATA.sub;
+$("chip").textContent = DATA.chip;
+const ctaW = words(document.querySelector("#cta .l1"), DATA.ctaTitle);
+document.querySelector("#cta .l2").textContent = DATA.ctaSub;
+$("pill").textContent = DATA.ctaPill;
+
+function fit(){ const k=Math.min(innerWidth/1080,innerHeight/1920), r=$("root");
+  r.style.transform=`scale(${k})`; r.style.left=(innerWidth-1080*k)/2+"px"; r.style.top=(innerHeight-1920*k)/2+"px"; }
+const RENDER_MODE = new URLSearchParams(location.search).has("render");
+if (!RENDER_MODE) { fit(); addEventListener("resize", fit); }
+
+/* ============================== KADR ============================== */
+function placeBar(b, t, camYaw, camTilt) {
+  const D = window.__DURATION;
+  const rise = E.seg(t, b.startT, b.startT + 2.9, E.ease.outCubic);
+  const H = Math.max(2, MAXH * (b.spec.kcal / maxK) * rise);
+  const win = E.seg(t, 9.0, 9.8, E.ease.outBack);
+  const isWin = b === winner;
+  const dim = E.seg(t, 13.0, 13.8, E.ease.inOutSine);                 // CTA oldidan sahna xiralashadi
+  const pulse = isWin ? win * (1 + Math.sin(t * 5) * .018) : 1;
+  const yaw = Math.sin(t * .9 + b.x) * 7;                             // yengil o'z aylanishi
+  b.g.style.transform = `translate3d(${b.x}px,0,0) scale(${pulse})`;
+  b.body.style.transform = `rotateY(${yaw}deg)`;
+  const set = (k, w, h, tr) => { const f=b.faces[k]; f.style.width=w+"px"; f.style.height=h+"px"; f.style.left=(-w/2)+"px"; f.style.top=(-h/2)+"px"; f.style.transform=tr;
+    const n = rot(NORMALS[k], 0, yaw*Math.PI/180, 0);
+    const lit = Math.max(0, dot(n, LIGHT)) * .62 + .38;
+    f.style.filter = `brightness(${(0.5 + lit * .8 + (isWin ? win * .18 : 0)).toFixed(3)})`; };
+  set("front", W, H, `translate3d(0,${-H/2}px,${W/2}px)`);
+  set("back",  W, H, `translate3d(0,${-H/2}px,${-W/2}px) rotateY(180deg)`);
+  set("right", W, H, `translate3d(${W/2}px,${-H/2}px,0) rotateY(90deg)`);
+  set("left",  W, H, `translate3d(${-W/2}px,${-H/2}px,0) rotateY(-90deg)`);
+  set("top",   W, W, `translate3d(0,${-H}px,0) rotateX(90deg)`);
+  b.sh.style.opacity = E.seg(t, b.startT - .3, b.startT + .6, E.ease.linear);
+  // Billboard yozuvlar: kameraga qarab turadi
+  const bt = `rotateY(${-camYaw}deg) rotateX(${-camTilt}deg)`;
+  b.bill.style.transform = bt;
+  b.topEl.style.transform = `translate(-50%,-50%) translateY(${-H - 128}px)`;
+  b.topEl.style.left = "0"; b.topEl.style.top = "0";
+  b.nmEl.style.transform = `translate(-50%,-50%) translateY(120px)`;
+  b.nmEl.style.left = "0"; b.nmEl.style.top = "0";
+  const countP = E.seg(t, b.startT, b.startT + 2.9, E.ease.outCubic);
+  b.num.textContent = Math.round(b.spec.kcal * countP);
+  b.topEl.style.opacity = E.seg(t, b.startT, b.startT + .5, E.ease.linear);
+  b.nmEl.style.opacity = E.seg(t, b.startT - .2, b.startT + .5, E.ease.linear);
+}
+
+function frame(t) {
+  const D = window.__DURATION;
+  // Kamera: sekin orbit va dolly
+  const camYaw  = E.lerp(-22, 20, E.seg(t, 0, D, E.ease.inOutSine));
+  const camTilt = E.lerp(-4, -15, E.seg(t, 0, 3, E.ease.outQuart));
+  const dolly   = E.lerp(-500, -120, E.seg(t, 0, 3.2, E.ease.outExpo)) + E.lerp(0, 70, E.seg(t, 9, 12.5, E.ease.inOutSine));
+  $("world").style.transform = `translateZ(${dolly}px) rotateX(${camTilt}deg) rotateY(${camYaw}deg)`;
+
+  placeBar(barA, t, camYaw, camTilt);
+  placeBar(barB, t, camYaw, camTilt);
+
+  // Chang
+  dust.forEach(d => { const y=((d.y - t*d.sp + 1100)%2200+2200)%2200-1100;
+    d.el.style.transform=`translate3d(${d.x+Math.sin(t*.6+d.ph)*24}px,${y}px,${d.z}px) scale(${d.s})`;
+    d.el.style.opacity=d.a*(.6+.4*Math.sin(t*2+d.ph)); });
+
+  // Fon yorug'ligi (g'olib rangiga siljiydi)
+  const wl = E.seg(t, 9, 10.5, E.ease.inOutSine);
+  const c = wl > 0 ? winner.spec.color : "#b8ff3d";
+  $("glow").style.background = `radial-gradient(ellipse 900px 700px at ${50+Math.sin(t*.5)*8}% 52%, rgba(120,160,255,.14), transparent 70%),
+    radial-gradient(ellipse 800px 600px at ${winner.x>0?66:34}% 55%, ${c}${Math.round(wl*34).toString(16).padStart(2,"0")}, transparent 70%)`;
+
+  // Sarlavha: so'zma-so'z, blur'dan aniqlikka; 9 s dan keyin yuqoriga chiqib kichrayadi
+  hookW.forEach((w,i)=>{ const p=E.seg(t,.3+i*.16,1.0+i*.16,E.ease.outExpo);
+    w.style.opacity=p; w.style.transform=`translateY(${(1-p)*50}px)`; w.style.filter=`blur(${(1-p)*14}px)`; });
+  const subP = E.seg(t, 1.3, 2.0, E.ease.outCubic);
+  $("sub").style.opacity = subP * (1 - E.seg(t, 12.6, 13.2, E.ease.linear)); $("sub").style.transform = `translateY(${(1-subP)*20}px)`;
+  const headOut = E.seg(t, 13.0, 13.7, E.ease.inOutCubic);
+  $("head").style.opacity = 1 - headOut; $("head").style.transform = `translateY(${-headOut*60}px)`;
+
+  // Farq chip
+  const chipP = E.seg(t, 10.0, 10.8, E.ease.outBack), chipOut = E.seg(t, 13.0, 13.5, E.ease.linear);
+  $("chip").style.opacity = Math.min(1, chipP) * (1 - chipOut);
+  $("chip").style.transform = `translate(-50%,0) scale(${.6 + .4 * chipP})`;
+
+  // Subtitrlar
+  const cap = DATA.captions.find(c => t >= c.t0 && t < c.t1);
+  const capEl = $("cap");
+  if (cap) { const pin = E.seg(t, cap.t0, cap.t0 + .25, E.ease.outCubic), pout = E.seg(t, cap.t1 - .2, cap.t1, E.ease.linear);
+    capEl.firstChild.textContent = cap.text; capEl.style.opacity = pin * (1 - pout); capEl.style.transform = `translateY(${(1 - pin) * 24}px)`; }
+  else capEl.style.opacity = 0;
+
+  // CTA
+  const ctaIn = 13.4;
+  ctaW.forEach((w,i)=>{ const p=E.seg(t,ctaIn+i*.14,ctaIn+.7+i*.14,E.ease.outExpo);
+    w.style.opacity=p; w.style.transform=`translateY(${(1-p)*50}px)`; w.style.filter=`blur(${(1-p)*12}px)`; });
+  const l2 = E.seg(t, ctaIn + .6, ctaIn + 1.2, E.ease.outCubic);
+  document.querySelector("#cta .l2").style.opacity = l2;
+  const pp = E.seg(t, ctaIn + 1.0, ctaIn + 1.7, E.ease.outBack);
+  $("pill").style.opacity = Math.min(1, pp);
+  $("pill").style.transform = `scale(${(.6 + .4 * pp) * (1 + Math.sin(t * 6) * .02 * (pp > .99 ? 1 : 0))})`;
+
+  $("dim").style.opacity = E.seg(t, 13.0, 13.8, E.ease.inOutSine);
+  // Kirish/chiqish fade
+  $("fade").style.opacity = 1 - E.seg(t, 0, .5, E.ease.linear) + E.seg(t, D - .6, D, E.ease.linear);
+}
+
+/* ============================== RENDER KONTRAKTI ============================== */
+window.__renderFrame = t => frame(t);
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { frame(0); window.__ready = true; });
+if (!RENDER_MODE) {
+  let t=0,last=performance.now(),playing=true;
+  addEventListener("keydown",e=>{ if(e.code==="Space")playing=!playing; if(e.code==="ArrowRight")t=Math.min(window.__DURATION,t+.1); if(e.code==="ArrowLeft")t=Math.max(0,t-.1); if(e.code==="Home")t=0; });
+  (function loop(now){ if(playing)t=(t+(now-last)/1000)%window.__DURATION; last=now; frame(t); requestAnimationFrame(loop); })(last);
+}
+</script>
+</body>
+</html>

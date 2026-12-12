@@ -1,0 +1,14 @@
+[
+  {"name": "Osh", "kcal": 600, "portion": "300 g"},
+  {"name": "Lag'mon", "kcal": 480, "portion": "400 g"},
+  {"name": "Manti", "kcal": 520, "portion": "5 dona"},
+  {"name": "Somsa", "kcal": 300, "portion": "1 dona"},
+  {"name": "Shurpa", "kcal": 250, "portion": "350 g"},
+  {"name": "Chuchvara", "kcal": 480, "portion": "300 g"},
+  {"name": "Kabob", "kcal": 200, "portion": "1 sixsh"},
+  {"name": "Non", "kcal": 130, "portion": "1 bo'lak"},
+  {"name": "Banan", "kcal": 105, "portion": "1 dona"},
+  {"name": "Olma", "kcal": 95, "portion": "1 dona"},
+  {"name": "Kola", "kcal": 210, "portion": "0.5 l"},
+  {"name": "Dimlama", "kcal": 350, "portion": "350 g"}
+]

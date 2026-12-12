@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>KcalUzbot - Bilasizmi shabloni</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --bg-0:#060a10; --bg-1:#10202a; --lime:#b8ff3d; --orange:#ff8a3d; --text:#f5f8ff; --muted:#9fb0c4;
+          --font:"Inter","Helvetica Neue","Segoe UI",system-ui,Arial,sans-serif; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { width:100%; height:100%; background:#000; overflow:hidden; }
+  #root { position:absolute; left:0; top:0; width:1080px; height:1920px; transform-origin:0 0; overflow:hidden;
+          background:radial-gradient(ellipse at 50% 42%, var(--bg-1) 0%, var(--bg-0) 72%); font-family:var(--font); color:var(--text); }
+  #glow { position:absolute; inset:0; }
+  #stage { position:absolute; inset:0; perspective:1700px; perspective-origin:50% 50%; }
+  #world { position:absolute; left:50%; top:830px; width:0; height:0; transform-style:preserve-3d; }
+  .abs { position:absolute; transform-style:preserve-3d; }
+  .ring { border-radius:50%; border-style:solid; }
+  .dot { width:8px; height:8px; left:-4px; top:-4px; border-radius:50%; background:#fff; }
+  #head { position:absolute; left:70px; right:70px; top:190px; text-align:center; }
+  #hook { font-weight:900; letter-spacing:-.03em; line-height:1.05; }
+  #hook .w { display:inline-block; margin:0 .12em; will-change:transform,opacity,filter; }
+  #hook .acc { color:var(--lime); }
+  #center { position:absolute; left:0; right:0; top:700px; height:260px; text-align:center; }
+  #num { font-size:210px; font-weight:900; letter-spacing:-.05em; line-height:1; }
+  #unit { font-size:54px; font-weight:700; color:var(--muted); letter-spacing:.06em; margin-top:-4px; }
+  #cards { position:absolute; left:70px; right:70px; top:1190px; }
+  .card { position:absolute; left:0; right:0; height:150px; border-radius:30px; padding:0 34px 0 28px; display:flex; align-items:center; gap:26px;
+          background:rgba(255,255,255,.07); border:2px solid rgba(255,255,255,.14); backdrop-filter:blur(2px);
+          font-size:44px; font-weight:700; line-height:1.18; letter-spacing:-.01em; }
+  .card .ix { flex:none; width:70px; height:70px; border-radius:50%; background:var(--lime); color:#0b1400; font-size:40px; font-weight:900;
+              display:flex; align-items:center; justify-content:center; }
+  #cta { position:absolute; left:50px; right:50px; top:640px; text-align:center; }
+  #cta .l1 { font-size:84px; font-weight:900; letter-spacing:-.035em; line-height:1.05; white-space:nowrap; }
+  #cta .w { display:inline-block; margin:0 .14em; } #cta .w.acc { color:var(--lime); }
+  #cta .l2 { margin-top:30px; font-size:46px; font-weight:600; color:var(--muted); }
+  #pill { display:inline-block; margin-top:52px; padding:30px 66px; border-radius:110px; font-size:70px; font-weight:900; background:var(--lime); color:#0b1400;
+          box-shadow:0 0 80px rgba(184,255,61,.5); }
+  #dim { position:absolute; inset:0; background:rgba(6,10,16,.95); opacity:0; pointer-events:none; }
+  #vignette { position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse at center,transparent 52%,rgba(0,0,0,.6) 100%); }
+  #fade { position:absolute; inset:0; background:#000; pointer-events:none; }
+</style>
+</head>
+<body>
+<div id="root">
+  <div id="glow"></div>
+  <div id="stage"><div id="world">
+    <div class="abs ring" id="r1"></div><div class="abs ring" id="r2"></div><div class="abs ring" id="r3"></div>
+    <div class="abs" id="dust"></div>
+  </div></div>
+  <div id="head"><div id="hook"></div></div>
+  <div id="center"><div id="num"></div><div id="unit"></div></div>
+  <div id="cards"></div>
+  <div id="dim"></div>
+  <div id="vignette"></div>
+  <div id="cta"><div class="l1"></div><div class="l2"></div><div id="pill"></div></div>
+  <div id="fade"></div>
+</div>
+
+<script>
+const E = (() => {
+  const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)); const lerp=(a,b,t)=>a+(b-a)*t;
+  const ease={ linear:x=>x, inOutSine:x=>-(Math.cos(Math.PI*x)-1)/2, outCubic:x=>1-Math.pow(1-x,3),
+    inOutCubic:x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2, outQuart:x=>1-Math.pow(1-x,4), outExpo:x=>x===1?1:1-Math.pow(2,-10*x),
+    outBack:x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2);} };
+  const seg=(t,a,b,fn=ease.inOutCubic)=>fn(clamp((t-a)/(b-a)));
+  const rng=seed=>()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  return { clamp, lerp, ease, seg, rng };
+})();
+const $ = id => document.getElementById(id);
+
+/*DATA_START*/
+const DATA = {
+  hook: "Bir kosa palovda *qancha kaloriya* bor?", hookSize: 96,
+  big: 650, unit: "kcal", bigLabel: "Maslahat",
+  cards: [
+    { t0: 3.6, t1: 7.4, text: "Bir porsiya palov taxminan 650 kaloriya." },
+    { t0: 7.8, t1: 11.4, text: "Yog' miqdori kaloriyani oshiradi." },
+    { t0: 11.8, t1: 15.6, text: "Porsiyani kichraytirib, me'yorni saqlang." }
+  ],
+  revealT: 3.6, ctaT: 16.2,
+  ctaTitle: "Ovqatingni *rasmga ol*", ctaSub: "Kaloriyasini bot o'zi hisoblaydi", ctaPill: "@KcalUzbot",
+  duration: 20
+};
+/*DATA_END*/
+window.__DURATION = DATA.duration; window.__FPS = 30;
+
+/* matn: *bold* qismlar accent rangda; so'zma-so'z */
+function words(el, str) {
+  const out = []; let acc = false;
+  str.split(/(\*)/).forEach(part => { if (part === "*") { acc = !acc; return; }
+    part.split(" ").filter(Boolean).forEach(w => { const s=document.createElement("span"); s.className="w"+(acc?" acc":""); s.textContent=w; el.appendChild(s); out.push(s); }); });
+  return out;
+}
+$("hook").style.fontSize = (DATA.hookSize || 96) + "px";
+const hookW = words($("hook"), DATA.hook);
+const ctaW = words(document.querySelector("#cta .l1"), DATA.ctaTitle);
+document.querySelector("#cta .l2").textContent = DATA.ctaSub;
+$("pill").textContent = DATA.ctaPill;
+$("unit").textContent = DATA.big > 0 ? DATA.unit : "";
+
+const cardEls = DATA.cards.map((c, i) => {
+  const el = document.createElement("div"); el.className = "card";
+  el.innerHTML = `<div class="ix">${i + 1}</div><div class="tx"></div>`;
+  el.querySelector(".tx").textContent = c.text;
+  $("cards").appendChild(el); return el;
+});
+
+// Uch halqa (CSS3D): har xil o'q atrofida aylanadi
+const RINGS = [
+  { el: $("r1"), size: 640, bw: 12, color: "#b8ff3d", rx: 72, spin: 38 },
+  { el: $("r2"), size: 520, bw: 8,  color: "#ff8a3d", rx: 18, spin: -52 },
+  { el: $("r3"), size: 760, bw: 4,  color: "rgba(255,255,255,.55)", rx: 55, spin: 20 }
+];
+RINGS.forEach(r => { const e = r.el; e.style.width = e.style.height = r.size + "px"; e.style.left = e.style.top = (-r.size / 2) + "px";
+  e.style.borderWidth = r.bw + "px"; e.style.borderColor = r.color; e.style.boxShadow = `0 0 40px ${r.color}, inset 0 0 40px ${r.color}`; });
+
+const R = E.rng(7);
+const dust = Array.from({length:70},()=>{ const el=document.createElement("div"); el.className="abs dot"; $("dust").appendChild(el);
+  return { el, x:(R()-.5)*2400, y:(R()-.5)*2200, z:(R()-.5)*1600, sp:10+R()*26, a:.15+R()*.5, s:.6+R()*1.5, ph:R()*6.28 }; });
+
+function fit(){ const k=Math.min(innerWidth/1080,innerHeight/1920), r=$("root");
+  r.style.transform=`scale(${k})`; r.style.left=(innerWidth-1080*k)/2+"px"; r.style.top=(innerHeight-1920*k)/2+"px"; }
+const RENDER_MODE = new URLSearchParams(location.search).has("render");
+if (!RENDER_MODE) { fit(); addEventListener("resize", fit); }
+
+function frame(t) {
+  const D = window.__DURATION;
+  // Halqalar
+  const appear = E.seg(t, 0, 1.2, E.ease.outExpo);
+  RINGS.forEach((r, i) => {
+    r.el.style.transform = `rotateX(${r.rx + Math.sin(t * .6 + i) * 8}deg) rotateZ(${t * r.spin}deg) scale(${.3 + .7 * appear})`;
+    r.el.style.opacity = appear * (i === 2 ? .8 : 1);
+  });
+  const reveal = E.seg(t, DATA.revealT, DATA.revealT + .5, E.ease.outBack);
+  const pulse = 1 + reveal * Math.sin(t * 3) * .012;
+  $("world").style.transform = `translateZ(${E.lerp(-500, 0, appear)}px) rotateX(${Math.sin(t * .4) * 4}deg) rotateY(${Math.sin(t * .3) * 10}deg) scale(${pulse})`;
+
+  // Fon nuri
+  $("glow").style.background = `radial-gradient(ellipse 800px 700px at 50% 44%, rgba(184,255,61,${(.07 + reveal * .1).toFixed(3)}), transparent 70%)`;
+
+  // Sarlavha
+  hookW.forEach((w,i)=>{ const p=E.seg(t,.3+i*.14,.95+i*.14,E.ease.outExpo);
+    w.style.opacity=p; w.style.transform=`translateY(${(1-p)*50}px)`; w.style.filter=`blur(${(1-p)*14}px)`; });
+
+  // Markaz: avval "?", keyin raqam sanaladi (yoki maslahat belgisi)
+  const num = $("num"), q = t < DATA.revealT;
+  if (q) { num.textContent = "?"; num.style.color = "#b8ff3d"; num.style.opacity = E.seg(t, .8, 1.4, E.ease.linear); num.style.transform = `scale(${1 + Math.sin(t * 4) * .03})`; }
+  else if (DATA.big > 0) {
+    const c = E.seg(t, DATA.revealT, DATA.revealT + 1.5, E.ease.outCubic);
+    num.textContent = Math.round(DATA.big * c); num.style.color = "#fff"; num.style.opacity = 1; num.style.transform = `scale(${.7 + .3 * reveal})`;
+  } else { num.textContent = DATA.bigLabel; num.style.fontSize = "100px"; num.style.letterSpacing = "-.02em"; num.style.marginTop = "55px"; num.style.color = "#b8ff3d"; num.style.opacity = 1; num.style.transform = `scale(${.7 + .3 * reveal})`; }
+  $("unit").style.opacity = DATA.big > 0 ? reveal : 0;
+
+  // Kartochkalar
+  const n = cardEls.length, step = 160;
+  cardEls.forEach((el, i) => {
+    const c = DATA.cards[i], p = E.seg(t, c.t0 - .15, c.t0 + .45, E.ease.outBack), active = t >= c.t0 && t < c.t1;
+    el.style.opacity = Math.min(1, p);
+    el.style.transform = `translateY(${i * step + (1 - p) * 90}px) scale(${.92 + .08 * Math.min(1, p)})`;
+    el.style.borderColor = active ? "#b8ff3d" : "rgba(255,255,255,.14)";
+    el.style.background = active ? "rgba(184,255,61,.16)" : "rgba(255,255,255,.07)";
+    el.style.boxShadow = active ? "0 0 50px rgba(184,255,61,.35)" : "none";
+  });
+
+  // CTA: sahna xiralashadi
+  const dim = E.seg(t, DATA.ctaT - .6, DATA.ctaT + .2, E.ease.inOutSine);
+  $("dim").style.opacity = dim;
+  $("head").style.opacity = 1 - E.seg(t, DATA.ctaT - .5, DATA.ctaT, E.ease.linear);
+  ctaW.forEach((w,i)=>{ const p=E.seg(t,DATA.ctaT+i*.14,DATA.ctaT+.7+i*.14,E.ease.outExpo);
+    w.style.opacity=p; w.style.transform=`translateY(${(1-p)*50}px)`; w.style.filter=`blur(${(1-p)*12}px)`; });
+  document.querySelector("#cta .l2").style.opacity = E.seg(t, DATA.ctaT + .6, DATA.ctaT + 1.2, E.ease.outCubic);
+  const pp = E.seg(t, DATA.ctaT + 1.0, DATA.ctaT + 1.7, E.ease.outBack);
+  $("pill").style.opacity = Math.min(1, pp);
+  $("pill").style.transform = `scale(${(.6 + .4 * pp) * (1 + (pp > .99 ? Math.sin(t * 6) * .02 : 0))})`;
+
+  // Chang
+  dust.forEach(d => { const y=((d.y - t*d.sp + 1100)%2200+2200)%2200-1100;
+    d.el.style.transform=`translate3d(${d.x+Math.sin(t*.6+d.ph)*24}px,${y}px,${d.z}px) scale(${d.s})`;
+    d.el.style.opacity=d.a*(.6+.4*Math.sin(t*2+d.ph)); });
+
+  $("fade").style.opacity = 1 - E.seg(t, 0, .5, E.ease.linear) + E.seg(t, D - .6, D, E.ease.linear);
+}
+
+window.__renderFrame = t => frame(t);
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { frame(0); window.__ready = true; });
+if (!RENDER_MODE) {
+  let t=0,last=performance.now(),playing=true;
+  addEventListener("keydown",e=>{ if(e.code==="Space")playing=!playing; if(e.code==="ArrowRight")t=Math.min(window.__DURATION,t+.1); if(e.code==="ArrowLeft")t=Math.max(0,t-.1); if(e.code==="Home")t=0; });
+  (function loop(now){ if(playing)t=(t+(now-last)/1000)%window.__DURATION; last=now; frame(t); requestAnimationFrame(loop); })(last);
+}
+</script>
+</body>
+</html>
