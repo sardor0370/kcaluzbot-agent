@@ -1,8 +1,17 @@
 """Joylash: GitHub Pages (video havolasi) -> Instagram Reels + Story -> Telegram kanal."""
-import os, pathlib, shutil, subprocess, time, requests
+import os, shutil, subprocess, time, requests
 from common import tg, ROOT
 
-IG = "https://graph.instagram.com/v21.0"
+
+def _token():
+    return os.environ["IG_TOKEN"].strip().strip('"').strip("'").strip()
+
+
+def _base():
+    # IGAA... = Instagram login tokeni, EAA... = Facebook login tokeni
+    if _token().startswith("IG"):
+        return "https://graph.instagram.com/v21.0"
+    return "https://graph.facebook.com/v21.0"
 
 
 def cloudinary_upload(path, public_id):
@@ -39,21 +48,28 @@ def cloudinary_upload(path, public_id):
 
 
 def _ig(method, path, **params):
-       params["access_token"] = os.environ["IG_TOKEN"].strip().strip('"').strip("'")
-    print("IG token uzunligi:", len(params["access_token"]), "boshi:", params["access_token"][:3])
-    r = requests.request(method, f"{IG}/{path}", params=params if method == "GET" else None,
-                         data=params if method != "GET" else None, timeout=120)
+    token = _token()
+    print("IG token uzunligi:", len(token), "boshi:", token[:3])
+    params["access_token"] = token
+    r = requests.request(
+        method,
+        f"{_base()}/{path}",
+        params=params if method == "GET" else None,
+        data=params if method != "GET" else None,
+        timeout=120,
+    )
     if not r.ok:
         raise RuntimeError(f"Instagram xatosi {r.status_code}: {r.text[:400]}")
     return r.json()
 
 
 def ig_publish(video_url, caption=None, story=False):
-    uid = os.environ["IG_USER_ID"]
+    uid = os.environ["IG_USER_ID"].strip()
     if story:
         c = _ig("POST", f"{uid}/media", media_type="STORIES", video_url=video_url)
     else:
-        c = _ig("POST", f"{uid}/media", media_type="REELS", video_url=video_url, caption=caption or "", share_to_feed="true")
+        c = _ig("POST", f"{uid}/media", media_type="REELS", video_url=video_url,
+                caption=caption or "", share_to_feed="true")
     cid = c["id"]
     for _ in range(40):
         st = _ig("GET", cid, fields="status_code,status")
