@@ -7,6 +7,34 @@ OUT = ROOT / "out"
 VOICE = "uz-UZ-MadinaNeural"
 COLORS = ("#ff8a3d", "#b8ff3d")
 
+# Rang palitralari: har kuni boshqasi (ketma-ket ikki kun bir xil chiqmaydi)
+PALETTES = [
+    {"a": "#b8ff3d", "b": "#ff8a3d", "bg0": "#060a10", "bg1": "#10202a"},   # lime (asosiy)
+    {"a": "#3dd8ff", "b": "#ff5fa2", "bg0": "#050912", "bg1": "#0e1e33"},   # havorang
+    {"a": "#c084ff", "b": "#ffd23d", "bg0": "#0a0614", "bg1": "#1d1236"},   # binafsha
+    {"a": "#ff6a4d", "b": "#ffd23d", "bg0": "#120707", "bg1": "#2a1010"},   # qizil-marjon
+    {"a": "#ffc83d", "b": "#3dffb0", "bg0": "#0d0a04", "bg1": "#2a2009"},   # oltin
+]
+
+
+def pick_palette(day):
+    return PALETTES[(datetime.date.fromisoformat(day).toordinal() * 3) % len(PALETTES)]
+
+
+def _rgb(h):
+    return ",".join(str(int(h[i:i + 2], 16)) for i in (1, 3, 5))
+
+
+def apply_palette(html, pal):
+    base = PALETTES[0]
+    if pal is base:
+        return html
+    for old, new in (("#b8ff3d", pal["a"]), ("#ff8a3d", pal["b"]), ("#060a10", pal["bg0"]), ("#10202a", pal["bg1"])):
+        html = html.replace(old, new)
+    for old, new in (("184,255,61", _rgb(pal["a"])), ("255,138,61", _rgb(pal["b"])), ("6,10,16", _rgb(pal["bg0"]))):
+        html = html.replace(old, new)
+    return html
+
 
 def pick_pair(day):
     foods = json.loads((AG / "foods.json").read_text())
@@ -128,17 +156,24 @@ def build_fact(script, files):
     total = min(45, round(cta_t + durs[-1] + 1.2, 1))
     hook = clean(script["hook"])
     size = 100 if len(hook) <= 30 else 88 if len(hook) <= 45 else 78
-    data = {"hook": hook, "hookSize": size, "big": script["big"], "unit": script.get("unit", "kcal"), "bigLabel": "Maslahat",
+    typ = script.get("type", "fact")
+    if typ == "counter" and not script.get("big"):
+        typ = "tips"
+    if typ == "rank" and len(script.get("items", [])) != n:
+        typ = "fact"
+    data = {"layout": typ, "verdict": script.get("verdict", "mif"), "items": script.get("items", []),
+            "hook": hook, "hookSize": size, "big": script["big"], "unit": script.get("unit", "kcal"), "bigLabel": "Maslahat",
             "cards": cards, "revealT": cards[0]["t0"], "ctaT": round(cta_t, 2),
             "ctaTitle": "Ovqatingni *rasmga ol*", "ctaSub": "Kaloriyasini bot o'zi hisoblaydi", "ctaPill": "@KcalUzbot",
             "duration": total}
     return data, [(round(s, 2), f) for s, f in zip(starts, files)] if files else [], total
 
 
-def make_scene(data, template="compare.html"):
+def make_scene(data, template="compare.html", pal=None):
     html = (AG / template).read_text()
     js = "const DATA = " + json.dumps({k: v for k, v in data.items() if k != "voice"}, ensure_ascii=False) + ";"
     html = re.sub(r"/\*DATA_START\*/.*?/\*DATA_END\*/", lambda m: "/*DATA_START*/\n" + js + "\n/*DATA_END*/", html, flags=re.S)
+    html = apply_palette(html, pal or PALETTES[0])
     OUT.mkdir(exist_ok=True)
     p = AG / "_scene.html"
     p.write_text(html)
@@ -155,12 +190,13 @@ def make(day=None, stills=None, kind=None):
         pos, sc = pick_script(day)
         files = None if stills else synth([sc["hook"]] + sc["lines"] + [CTA_TEXT])
         data, tracks, total = build_fact(sc, files)
-        scene = make_scene(data, "fact.html")
+        tpl = "fact.html" if data["layout"] == "fact" else "reel.html"
+        scene = make_scene(data, tpl, pick_palette(day))
         meta = {"kind": "script", "title": clean(sc["hook"]), "caption": clean(sc["caption"]) + "\n\n" + sc["tags"], "script_pos": pos}
     else:
         a, b = pick_pair(day)
         data = build_data(a, b)
-        scene = make_scene(data, "compare.html")
+        scene = make_scene(data, "compare.html", pick_palette(day))
         files = None if stills else synth([t for _, t in data["voice"]])
         tracks = [(t0, f) for (t0, _), f in zip(data["voice"], files)] if files else []
         total = 16
