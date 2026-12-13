@@ -1,32 +1,611 @@
 [
-{"hook":"Bir kosa palovda qancha kaloriya bor?","big":650,"unit":"kcal","lines":["Bir porsiya palov taxminan 650 kaloriya.","Yog' miqdori kaloriyani oshiradi.","Porsiyani kichraytirib, me'yorni saqlang."],"caption":"Palovni yaxshi ko'rasizmi? Porsiyani nazorat qiling!","tags":"#palov #kaloriya #ozish #ovqat"},
-{"hook":"Bitta somsa qancha kaloriya berishini bilasizmi?","big":320,"unit":"kcal","lines":["Bitta go'shtli somsa taxminan 320 kaloriya.","Xamir va yog' kaloriyani oshiradi.","Kamroq iste'mol qilishga harakat qiling."],"caption":"Somsa mazali, ammo me'yor muhim!","tags":"#somsa #kaloriya #taom #soglomovqat"},
-{"hook":"Bir kosa manti nechta kaloriya?","big":450,"unit":"kcal","lines":["Besh dona manti taxminan 450 kaloriya.","Qiyma va xamir energiya beradi.","Sabzavotli salat bilan iste'mol qiling."],"caption":"Manti sevuvchilar, porsiyani unutmang!","tags":"#manti #kaloriya #uzbekfood"},
-{"hook":"Lag'mon semirtiradimi yoki yo'qmi?","big":480,"unit":"kcal","lines":["Bir kosa lag'mon taxminan 480 kaloriya.","Yog'li qayla kaloriyani ko'paytiradi.","Sabzavotlarni ko'proq qo'shib tayyorlang."],"caption":"Lag'mon ham me'yorida foydali bo'lishi mumkin!","tags":"#lagmon #kaloriya #ovqatlanish"},
-{"hook":"Bir porsiya shashlikda qancha kaloriya bor?","big":350,"unit":"kcal","lines":["Ikki six shashlik taxminan 350 kaloriya.","Go'shtning yog'liligi natijani o'zgartiradi.","Yoniga ko'proq ko'kat tanlang."],"caption":"Shashlikdan voz kechish shart emas!","tags":"#shashlik #kaloriya #go'sht"},
-{"hook":"Bir kosa norin qancha kaloriya beradi?","big":500,"unit":"kcal","lines":["Bir porsiya norin taxminan 500 kaloriya.","Xamir va qazi kaloriyaga boy.","Kichik porsiya tanlash foydali."],"caption":"Norinni yaxshi ko'rasizmi? Me'yorni unutmang!","tags":"#norin #kaloriya #milliytaom"},
-{"hook":"Bir kosa mastava nechta kaloriya?","big":220,"unit":"kcal","lines":["Bir kosa mastava taxminan 220 kaloriya.","Guruch va go'sht energiya beradi.","Yengil tushlik uchun yaxshi tanlov."],"caption":"Mastava bilan yengilroq ovqatlaning!","tags":"#mastava #kaloriya #soglomtaom"},
-{"hook":"Bir likopcha dimlama qancha kaloriya?","big":300,"unit":"kcal","lines":["Bir porsiya dimlama taxminan 300 kaloriya.","Sabzavotlar tarkibida foydali moddalar mavjud.","Yog'ni kamaytirib tayyorlash mumkin."],"caption":"Dimlama mazali va to'yimli taom!","tags":"#dimlama #kaloriya #sabzavot"},
-{"hook":"Bitta tuxumli nonushta qancha kaloriya?","big":280,"unit":"kcal","lines":["Ikki qaynatilgan tuxum taxminan 150 kaloriya.","Bir bo'lak non yana qo'shiladi.","Nonushtada oqsilni unutmang."],"caption":"Oddiy nonushta ham yaxshi tanlov!","tags":"#tuxum #nonushta #kaloriya"},
-{"hook":"Bir kosa chuchvara qancha kaloriya beradi?","big":350,"unit":"kcal","lines":["Bir kosa chuchvara taxminan 350 kaloriya.","Xamir va qiyma kaloriyani belgilaydi.","Porsiyani me'yorida iste'mol qiling."],"caption":"Chuchvara iste'molida ham me'yor muhim!","tags":"#chuchvara #kaloriya #uzbektaomlari"},
-{"hook":"Bitta katta lavashda qancha kaloriya bor?","big":600,"unit":"kcal","lines":["Katta lavash taxminan 600 kaloriya.","Sous va kartoshka kaloriyani oshiradi.","Yengilroq sous tanlashga harakat qiling."],"caption":"Lavash tanlashda tarkibiga ham qarang!","tags":"#lavash #fastfood #kaloriya"},
-{"hook":"Bir porsiya qovurilgan kartoshka qancha?","big":400,"unit":"kcal","lines":["Bir porsiya kartoshka taxminan 400 kaloriya.","Qovurish jarayonida yog' singadi.","Qaynatilgan variantni ham sinab ko'ring."],"caption":"Kartoshkani tayyorlash usuli juda muhim!","tags":"#kartoshka #kaloriya #ovqat"},
-{"hook":"Bir bo'lak tort qancha kaloriya?","big":380,"unit":"kcal","lines":["Bir bo'lak tort taxminan 380 kaloriya.","Krem va shakar kaloriyani oshiradi.","Kichik bo'lak bilan cheklaning."],"caption":"Shirinlikni ham me'yorida yeyish mumkin!","tags":"#tort #shirinlik #kaloriya"},
-{"hook":"Bitta ponchik qancha kaloriya ekan?","big":280,"unit":"kcal","lines":["Bitta ponchik taxminan 280 kaloriya.","Qovurilgan xamir yog'ni o'zlashtiradi.","Har kuni iste'mol qilish shart emas."],"caption":"Ponchik kaloriyasini bilib oling!","tags":"#ponchik #shirinlik #kcal"},
-{"hook":"Bir dona chak-chakda qancha kaloriya bor?","big":250,"unit":"kcal","lines":["50 gramm chak-chak taxminan 250 kaloriya.","Asal va xamir energiyaga boy.","Oz miqdorda tatib ko'ring."],"caption":"Milliy shirinlik ham kaloriyali bo'lishi mumkin!","tags":"#chakchak #asal #kaloriya"},
-{"hook":"Bir bo'lak shokolad qancha kaloriya?","big":120,"unit":"kcal","lines":["20 gramm shokolad taxminan 120 kaloriya.","Shakar miqdori turiga qarab farqlanadi.","Porsiyani oldindan belgilab oling."],"caption":"Shokoladni me'yorida iste'mol qiling!","tags":"#shokolad #kaloriya #shirinlik"},
-{"hook":"Bir dona muzqaymoq qancha kaloriya?","big":200,"unit":"kcal","lines":["Bir porsiya muzqaymoq taxminan 200 kaloriya.","Shakar va qaymoq miqdori muhim.","Kichik porsiya yetarli bo'lishi mumkin."],"caption":"Muzqaymoq ham kunlik kaloriyaga kiradi!","tags":"#muzqaymoq #kaloriya #dessert"},
-{"hook":"Bitta paxlava qancha kaloriya beradi?","big":300,"unit":"kcal","lines":["Bir bo'lak paxlava taxminan 300 kaloriya.","Yong'oq, asal va yog' ishlatiladi.","Shirinlik miqdorini nazorat qiling."],"caption":"Paxlava mazali, lekin kaloriyasi yuqori!","tags":"#paxlava #shirinlik #kaloriya"},
-{"hook":"Bir hovuch pista qancha kaloriya?","big":160,"unit":"kcal","lines":["30 gramm pista taxminan 160 kaloriya.","Unda foydali yog'lar ham mavjud.","Me'yorni saqlashni unutmang."],"caption":"Pista foydali, ammo kaloriyasi ham bor!","tags":"#pista #yongoq #kaloriya"},
-{"hook":"Bir stakan kola qancha kaloriya?","big":105,"unit":"kcal","lines":["250 millilitr kola taxminan 105 kaloriya.","Unda qo'shilgan shakar ko'p.","Suv ichishni odatga aylantiring."],"caption":"Shirin ichimliklarni tez-tez ichmang!","tags":"#kola #ichimlik #kaloriya"},
-{"hook":"Bir stakan sharbat qancha kaloriya?","big":110,"unit":"kcal","lines":["250 millilitr sharbat taxminan 110 kaloriya.","Tarkibida tabiiy shakar mavjud.","Butun mevani tanlash ham foydali."],"caption":"Sharbat ham kaloriyaga ega!","tags":"#sharbat #meva #kaloriya"},
-{"hook":"Bir piyola sut qancha kaloriya beradi?","big":150,"unit":"kcal","lines":["250 millilitr sut taxminan 150 kaloriya.","Yog'lilik darajasi natijani o'zgartiradi.","Sut tarkibida oqsil va kalsiy bor."],"caption":"Sutning kaloriyasi yog'liligiga bog'liq!","tags":"#sut #kaloriya #ichimlik"},
-{"hook":"Bir stakan cappuccino qancha kaloriya?","big":120,"unit":"kcal","lines":["Bir stakan cappuccino taxminan 120 kaloriya.","Sut va shakar miqdori muhim.","Shakarsiz variantni ham sinab ko'ring."],"caption":"Qahva ichishda qo'shimchalarga e'tibor bering!","tags":"#cappuccino #qahva #kaloriya"},
-{"hook":"Bir stakan energetik ichimlikda qancha kaloriya?","big":110,"unit":"kcal","lines":["250 millilitr energetik ichimlik taxminan 110 kaloriya.","Shakarli turlari kaloriyaga boy.","Bunday ichimliklarni cheklash ma'qul."],"caption":"Energetik ichimlikni odatga aylantirmang!","tags":"#energetik #ichimlik #kaloriya"},
-{"hook":"Bir piyola ko'k choyda kaloriya qancha?","big":2,"unit":"kcal","lines":["Shakarsiz ko'k choy taxminan 2 kaloriya.","Uning kaloriyasi juda kam.","Shakar qo'shmasdan ichib ko'ring."],"caption":"Shakarsiz choy yengil ichimlik hisoblanadi!","tags":"#kokchoy #choy #kaloriya"},
-{"hook":"Ozish uchun nonni butunlay tashlash kerakmi?","big":0,"unit":"kcal","lines":["Nonni butunlay tashlash shart emas.","Porsiya miqdorini nazorat qilish muhim.","Muvozanatli ovqatlanishga e'tibor qarating."],"caption":"Ozish uchun keskin cheklovlar shart emas!","tags":"#ozish #non #maslahat"},
-{"hook":"Ozishda kuniga qancha suv ichish kerak?","big":0,"unit":"kcal","lines":["Suv ichish organizm uchun juda muhim.","Ehtiyoj insondan insonga farq qiladi.","Chanqoqni e'tiborsiz qoldirmang."],"caption":"Suv ichishni unutmang! Sog'lom odat yarating!","tags":"#suv #ozish #soglomturmush"},
-{"hook":"Har kuni piyoda yurish ozishga yordam beradimi?","big":150,"unit":"kcal","lines":["30 daqiqa yurish taxminan 150 kaloriya sarflaydi.","Natija vazn va tezlikka bog'liq.","Har kuni faol bo'lishga intiling."],"caption":"Piyoda yurish sog'lom odatdir!","tags":"#piyodayurish #kaloriya #ozish"},
-{"hook":"Kechki ovqatni tashlab ozish mumkinmi?","big":0,"unit":"kcal","lines":["Kechki ovqatni tashlash majburiy emas.","Yengil va muvozanatli taom tanlang.","Kunlik umumiy kaloriya muhimroq."],"caption":"Och qolish ozishning yagona yo'li emas!","tags":"#kechkiovqat #ozish #maslahat"},
-{"hook":"Ozishda oqsil iste'moli nima uchun muhim?","big":0,"unit":"kcal","lines":["Oqsil mushaklarni saqlashga yordam beradi.","U uzoqroq to'qlik hissini beradi.","Tuxum, baliq va dukkaklilarni tanlang."],"caption":"Oqsilga boy ovqatlarni ratsionga qo'shing!","tags":"#oqsil #ozish #soglomovqatlanish"}
+{
+"hook": "Bitta somsa qancha kaloriya berishini bilasizmi?",
+"big": 320,
+"unit": "kcal",
+"lines": [
+"Bitta go'shtli somsa taxminan 320 kaloriya.",
+"Xamir va yog' kaloriyani oshiradi.",
+"Kamroq iste'mol qilishga harakat qiling."
+],
+"caption": "Somsa mazali, ammo me'yor muhim!",
+"tags": "#somsa #kaloriya #taom #soglomovqat",
+"type": "fact"
+},
+{
+"hook": "Bir kosa palovda qancha kaloriya bor?",
+"big": 650,
+"unit": "kcal",
+"lines": [
+"Bir porsiya palov taxminan 650 kaloriya.",
+"Yog' miqdori kaloriyani oshiradi.",
+"Porsiyani kichraytirib, me'yorni saqlang."
+],
+"caption": "Palovni yaxshi ko'rasizmi? Porsiyani nazorat qiling!",
+"tags": "#palov #kaloriya #ozish #ovqat",
+"type": "counter"
+},
+{
+"hook": "Lag'mon semirtiradimi yoki yo'qmi?",
+"big": 480,
+"unit": "kcal",
+"lines": [
+"Bir kosa lag'mon taxminan 480 kaloriya.",
+"Yog'li qayla kaloriyani ko'paytiradi.",
+"Sabzavotlarni ko'proq qo'shib tayyorlang."
+],
+"caption": "Lag'mon ham me'yorida foydali bo'lishi mumkin!",
+"tags": "#lagmon #kaloriya #ovqatlanish",
+"type": "fact"
+},
+{
+"hook": "Bir kosa manti nechta kaloriya?",
+"big": 450,
+"unit": "kcal",
+"lines": [
+"Besh dona manti taxminan 450 kaloriya.",
+"Qiyma va xamir energiya beradi.",
+"Sabzavotli salat bilan iste'mol qiling."
+],
+"caption": "Manti sevuvchilar, porsiyani unutmang!",
+"tags": "#manti #kaloriya #uzbekfood",
+"type": "counter"
+},
+{
+"hook": "Bir porsiya shashlikda qancha kaloriya bor?",
+"big": 350,
+"unit": "kcal",
+"lines": [
+"Ikki six shashlik taxminan 350 kaloriya.",
+"Go'shtning yog'liligi natijani o'zgartiradi.",
+"Yoniga ko'proq ko'kat tanlang."
+],
+"caption": "Shashlikdan voz kechish shart emas!",
+"tags": "#shashlik #kaloriya #go'sht",
+"type": "fact"
+},
+{
+"hook": "Bitta ponchik qancha kaloriya ekan?",
+"big": 280,
+"unit": "kcal",
+"lines": [
+"Bitta ponchik taxminan 280 kaloriya.",
+"Qovurilgan xamir yog'ni o'zlashtiradi.",
+"Har kuni iste'mol qilish shart emas."
+],
+"caption": "Ponchik kaloriyasini bilib oling!",
+"tags": "#ponchik #shirinlik #kcal",
+"type": "counter"
+},
+{
+"hook": "Bir kosa norin qancha kaloriya beradi?",
+"big": 500,
+"unit": "kcal",
+"lines": [
+"Bir porsiya norin taxminan 500 kaloriya.",
+"Xamir va qazi kaloriyaga boy.",
+"Kichik porsiya tanlash foydali."
+],
+"caption": "Norinni yaxshi ko'rasizmi? Me'yorni unutmang!",
+"tags": "#norin #kaloriya #milliytaom",
+"type": "fact"
+},
+{
+"type": "myth",
+"verdict": "mif",
+"hook": "Kechqurun non yeyish semirtiradimi?",
+"big": 0,
+"unit": "kcal",
+"lines": [
+"Bu mif. Muhimi kunlik umumiy kaloriya.",
+"Vaqt emas, miqdor hal qiladi.",
+"Kechqurun ham me'yorda yesa bo'ladi."
+],
+"caption": "Semirtiradigan narsa vaqt emas, ortiqcha kaloriya!",
+"tags": "#mif #kaloriya #ozish #non"
+},
+{
+"hook": "Bir kosa mastava nechta kaloriya?",
+"big": 220,
+"unit": "kcal",
+"lines": [
+"Bir kosa mastava taxminan 220 kaloriya.",
+"Guruch va go'sht energiya beradi.",
+"Yengil tushlik uchun yaxshi tanlov."
+],
+"caption": "Mastava bilan yengilroq ovqatlaning!",
+"tags": "#mastava #kaloriya #soglomtaom",
+"type": "fact"
+},
+{
+"hook": "Bitta katta lavashda qancha kaloriya bor?",
+"big": 600,
+"unit": "kcal",
+"lines": [
+"Katta lavash taxminan 600 kaloriya.",
+"Sous va kartoshka kaloriyani oshiradi.",
+"Yengilroq sous tanlashga harakat qiling."
+],
+"caption": "Lavash tanlashda tarkibiga ham qarang!",
+"tags": "#lavash #fastfood #kaloriya",
+"type": "counter"
+},
+{
+"hook": "Bir likopcha dimlama qancha kaloriya?",
+"big": 300,
+"unit": "kcal",
+"lines": [
+"Bir porsiya dimlama taxminan 300 kaloriya.",
+"Sabzavotlar tarkibida foydali moddalar mavjud.",
+"Yog'ni kamaytirib tayyorlash mumkin."
+],
+"caption": "Dimlama mazali va to'yimli taom!",
+"tags": "#dimlama #kaloriya #sabzavot",
+"type": "fact"
+},
+{
+"type": "myth",
+"verdict": "mif",
+"hook": "Yog'siz mahsulot doim kam kaloriyalimi?",
+"big": 0,
+"unit": "kcal",
+"lines": [
+"Bu mif. Ko'pida shakar qo'shilgan bo'ladi.",
+"Yorliqdagi kaloriyaga qarang.",
+"Yog'siz degani yengil degani emas."
+],
+"caption": "Yorliqni o'qishni odat qiling!",
+"tags": "#mif #kaloriya #soglomovqat"
+},
+{
+"hook": "Bitta tuxumli nonushta qancha kaloriya?",
+"big": 280,
+"unit": "kcal",
+"lines": [
+"Ikki qaynatilgan tuxum taxminan 150 kaloriya.",
+"Bir bo'lak non yana qo'shiladi.",
+"Nonushtada oqsilni unutmang."
+],
+"caption": "Oddiy nonushta ham yaxshi tanlov!",
+"tags": "#tuxum #nonushta #kaloriya",
+"type": "fact"
+},
+{
+"type": "rank",
+"hook": "Eng kaloriyali 3 ta shirinlik",
+"big": 0,
+"unit": "kcal",
+"items": [
+{
+"name": "Chak-chak",
+"kcal": 250
+},
+{
+"name": "Paxlava",
+"kcal": 300
+},
+{
+"name": "Tort",
+"kcal": 380
+}
+],
+"lines": [
+"Uchinchi o'rinda chak-chak, 250 kaloriya.",
+"Ikkinchi o'rinda paxlava, 300 kaloriya.",
+"Birinchi o'rinda tort, 380 kaloriya."
+],
+"caption": "Qaysi biri sizning sevimlingiz?",
+"tags": "#reyting #shirinlik #kaloriya"
+},
+{
+"hook": "Bir kosa chuchvara qancha kaloriya beradi?",
+"big": 350,
+"unit": "kcal",
+"lines": [
+"Bir kosa chuchvara taxminan 350 kaloriya.",
+"Xamir va qiyma kaloriyani belgilaydi.",
+"Porsiyani me'yorida iste'mol qiling."
+],
+"caption": "Chuchvara iste'molida ham me'yor muhim!",
+"tags": "#chuchvara #kaloriya #uzbektaomlari",
+"type": "fact"
+},
+{
+"hook": "Bir stakan kola qancha kaloriya?",
+"big": 105,
+"unit": "kcal",
+"lines": [
+"250 millilitr kola taxminan 105 kaloriya.",
+"Unda qo'shilgan shakar ko'p.",
+"Suv ichishni odatga aylantiring."
+],
+"caption": "Shirin ichimliklarni tez-tez ichmang!",
+"tags": "#kola #ichimlik #kaloriya",
+"type": "counter"
+},
+{
+"hook": "Bir dona chak-chakda qancha kaloriya bor?",
+"big": 250,
+"unit": "kcal",
+"lines": [
+"50 gramm chak-chak taxminan 250 kaloriya.",
+"Asal va xamir energiyaga boy.",
+"Oz miqdorda tatib ko'ring."
+],
+"caption": "Milliy shirinlik ham kaloriyali bo'lishi mumkin!",
+"tags": "#chakchak #asal #kaloriya",
+"type": "fact"
+},
+{
+"type": "myth",
+"verdict": "haqiqat",
+"hook": "Ovqatdan oldin suv ichish to'qlikni oshiradimi?",
+"big": 0,
+"unit": "kcal",
+"lines": [
+"Bu ko'pincha haqiqat.",
+"Suv qorinni to'ldirib, to'qlik hissini beradi.",
+"Lekin bu mo'jiza emas, me'yorni saqlang."
+],
+"caption": "Ovqatdan oldin bir stakan suv sinab ko'ring!",
+"tags": "#haqiqat #suv #ozish"
+},
+{
+"hook": "Bir bo'lak shokolad qancha kaloriya?",
+"big": 120,
+"unit": "kcal",
+"lines": [
+"20 gramm shokolad taxminan 120 kaloriya.",
+"Shakar miqdori turiga qarab farqlanadi.",
+"Porsiyani oldindan belgilab oling."
+],
+"caption": "Shokoladni me'yorida iste'mol qiling!",
+"tags": "#shokolad #kaloriya #shirinlik",
+"type": "fact"
+},
+{
+"type": "rank",
+"hook": "Eng kaloriyali 3 ta milliy taom",
+"big": 0,
+"unit": "kcal",
+"items": [
+{
+"name": "Lag'mon",
+"kcal": 480
+},
+{
+"name": "Norin",
+"kcal": 500
+},
+{
+"name": "Palov",
+"kcal": 650
+}
+],
+"lines": [
+"Uchinchi o'rinda lag'mon, 480 kaloriya.",
+"Ikkinchi o'rinda norin, 500 kaloriya.",
+"Birinchi o'rinda palov, 650 kaloriya."
+],
+"caption": "Raqamlar taxminiy, porsiyaga bog'liq.",
+"tags": "#reyting #milliytaom #kaloriya"
+},
+{
+"hook": "Bir dona muzqaymoq qancha kaloriya?",
+"big": 200,
+"unit": "kcal",
+"lines": [
+"Bir porsiya muzqaymoq taxminan 200 kaloriya.",
+"Shakar va qaymoq miqdori muhim.",
+"Kichik porsiya yetarli bo'lishi mumkin."
+],
+"caption": "Muzqaymoq ham kunlik kaloriyaga kiradi!",
+"tags": "#muzqaymoq #kaloriya #dessert",
+"type": "fact"
+},
+{
+"hook": "Bir porsiya qovurilgan kartoshka qancha?",
+"big": 400,
+"unit": "kcal",
+"lines": [
+"Bir porsiya kartoshka taxminan 400 kaloriya.",
+"Qovurish jarayonida yog' singadi.",
+"Qaynatilgan variantni ham sinab ko'ring."
+],
+"caption": "Kartoshkani tayyorlash usuli juda muhim!",
+"tags": "#kartoshka #kaloriya #ovqat",
+"type": "counter"
+},
+{
+"hook": "Bitta paxlava qancha kaloriya beradi?",
+"big": 300,
+"unit": "kcal",
+"lines": [
+"Bir bo'lak paxlava taxminan 300 kaloriya.",
+"Yong'oq, asal va yog' ishlatiladi.",
+"Shirinlik miqdorini nazorat qiling."
+],
+"caption": "Paxlava mazali, lekin kaloriyasi yuqori!",
+"tags": "#paxlava #shirinlik #kaloriya",
+"type": "fact"
+},
+{
+"hook": "Ozish uchun nonni butunlay tashlash kerakmi?",
+"big": 0,
+"unit": "kcal",
+"lines": [
+"Nonni butunlay tashlash shart emas.",
+"Porsiya miqdorini nazorat qilish muhim.",
+"Muvozanatli ovqatlanishga e'tibor qarating."
+],
+"caption": "Ozish uchun keskin cheklovlar shart emas!",
+"tags": "#ozish #non #maslahat",
+"type": "tips"
+},
+{
+"hook": "Bir hovuch pista qancha kaloriya?",
+"big": 160,
+"unit": "kcal",
+"lines": [
+"30 gramm pista taxminan 160 kaloriya.",
+"Unda foydali yog'lar ham mavjud.",
+"Me'yorni saqlashni unutmang."
+],
+"caption": "Pista foydali, ammo kaloriyasi ham bor!",
+"tags": "#pista #yongoq #kaloriya",
+"type": "fact"
+},
+{
+"type": "myth",
+"verdict": "mif",
+"hook": "Meva sharbati butun mevadek foydalimi?",
+"big": 0,
+"unit": "kcal",
+"lines": [
+"Bu mif. Sharbatda tola kam qoladi.",
+"Shakar qonga tezroq so'riladi.",
+"Butun mevani tanlash afzal."
+],
+"caption": "Sharbat emas, butun meva!",
+"tags": "#mif #meva #sharbat #kaloriya"
+},
+{
+"hook": "Bir piyola sut qancha kaloriya beradi?",
+"big": 150,
+"unit": "kcal",
+"lines": [
+"250 millilitr sut taxminan 150 kaloriya.",
+"Yog'lilik darajasi natijani o'zgartiradi.",
+"Sut tarkibida oqsil va kalsiy bor."
+],
+"caption": "Sutning kaloriyasi yog'liligiga bog'liq!",
+"tags": "#sut #kaloriya #ichimlik",
+"type": "fact"
+},
+{
+"type": "rank",
+"hook": "Eng yengil 3 ta ichimlik",
+"big": 0,
+"unit": "kcal",
+"items": [
+{
+"name": "Sut",
+"kcal": 150
+},
+{
+"name": "Sharbat",
+"kcal": 110
+},
+{
+"name": "Ko'k choy",
+"kcal": 2
+}
+],
+"lines": [
+"Uchinchi o'rinda sut, 150 kaloriya.",
+"Ikkinchi o'rinda sharbat, 110 kaloriya.",
+"Birinchi o'rinda ko'k choy, 2 kaloriya."
+],
+"caption": "Ichimliklar ham kaloriyaga ega!",
+"tags": "#reyting #ichimlik #kaloriya"
+},
+{
+"hook": "Bir stakan cappuccino qancha kaloriya?",
+"big": 120,
+"unit": "kcal",
+"lines": [
+"Bir stakan cappuccino taxminan 120 kaloriya.",
+"Sut va shakar miqdori muhim.",
+"Shakarsiz variantni ham sinab ko'ring."
+],
+"caption": "Qahva ichishda qo'shimchalarga e'tibor bering!",
+"tags": "#cappuccino #qahva #kaloriya",
+"type": "fact"
+},
+{
+"hook": "Bir stakan sharbat qancha kaloriya?",
+"big": 110,
+"unit": "kcal",
+"lines": [
+"250 millilitr sharbat taxminan 110 kaloriya.",
+"Tarkibida tabiiy shakar mavjud.",
+"Butun mevani tanlash ham foydali."
+],
+"caption": "Sharbat ham kaloriyaga ega!",
+"tags": "#sharbat #meva #kaloriya",
+"type": "counter"
+},
+{
+"hook": "Ozishda kuniga qancha suv ichish kerak?",
+"big": 0,
+"unit": "kcal",
+"lines": [
+"Suv ichish organizm uchun juda muhim.",
+"Ehtiyoj insondan insonga farq qiladi.",
+"Chanqoqni e'tiborsiz qoldirmang."
+],
+"caption": "Suv ichishni unutmang! Sog'lom odat yarating!",
+"tags": "#suv #ozish #soglomturmush",
+"type": "tips"
+},
+{
+"hook": "Bir piyola ko'k choyda kaloriya qancha?",
+"big": 2,
+"unit": "kcal",
+"lines": [
+"Shakarsiz ko'k choy taxminan 2 kaloriya.",
+"Uning kaloriyasi juda kam.",
+"Shakar qo'shmasdan ichib ko'ring."
+],
+"caption": "Shakarsiz choy yengil ichimlik hisoblanadi!",
+"tags": "#kokchoy #choy #kaloriya",
+"type": "fact"
+},
+{
+"type": "myth",
+"verdict": "mif",
+"hook": "Ko'k choy yog' yoqadimi?",
+"big": 0,
+"unit": "kcal",
+"lines": [
+"Bu mif. Choy mo'jiza emas.",
+"Uning kaloriyasi juda kam, xolos.",
+"Ozish uchun harakat va me'yor kerak."
+],
+"caption": "Shakarsiz choy yengil ichimlik, lekin yog' yoqmaydi.",
+"tags": "#mif #kokchoy #ozish"
+},
+{
+"type": "rank",
+"hook": "Tez ovqatlar: eng kaloriylisi qaysi?",
+"big": 0,
+"unit": "kcal",
+"items": [
+{
+"name": "Ponchik",
+"kcal": 280
+},
+{
+"name": "Kartoshka fri",
+"kcal": 400
+},
+{
+"name": "Lavash",
+"kcal": 600
+}
+],
+"lines": [
+"Uchinchi o'rinda ponchik, 280 kaloriya.",
+"Ikkinchi o'rinda kartoshka fri, 400 kaloriya.",
+"Birinchi o'rinda lavash, 600 kaloriya."
+],
+"caption": "Tez ovqatni tez-tez yemang!",
+"tags": "#reyting #fastfood #kaloriya"
+},
+{
+"hook": "Bir stakan energetik ichimlikda qancha kaloriya?",
+"big": 110,
+"unit": "kcal",
+"lines": [
+"250 millilitr energetik ichimlik taxminan 110 kaloriya.",
+"Shakarli turlari kaloriyaga boy.",
+"Bunday ichimliklarni cheklash ma'qul."
+],
+"caption": "Energetik ichimlikni odatga aylantirmang!",
+"tags": "#energetik #ichimlik #kaloriya",
+"type": "counter"
+},
+{
+"hook": "Kechki ovqatni tashlab ozish mumkinmi?",
+"big": 0,
+"unit": "kcal",
+"lines": [
+"Kechki ovqatni tashlash majburiy emas.",
+"Yengil va muvozanatli taom tanlang.",
+"Kunlik umumiy kaloriya muhimroq."
+],
+"caption": "Och qolish ozishning yagona yo'li emas!",
+"tags": "#kechkiovqat #ozish #maslahat",
+"type": "tips"
+},
+{
+"hook": "Har kuni piyoda yurish ozishga yordam beradimi?",
+"big": 150,
+"unit": "kcal",
+"lines": [
+"30 daqiqa yurish taxminan 150 kaloriya sarflaydi.",
+"Natija vazn va tezlikka bog'liq.",
+"Har kuni faol bo'lishga intiling."
+],
+"caption": "Piyoda yurish sog'lom odatdir!",
+"tags": "#piyodayurish #kaloriya #ozish",
+"type": "fact"
+},
+{
+"type": "myth",
+"verdict": "mif",
+"hook": "Ovqatni tashlab ozish tezroqmi?",
+"big": 0,
+"unit": "kcal",
+"lines": [
+"Bu mif. Och qolish zarar qilishi mumkin.",
+"Keyin ortiqcha yeb qo'yasiz.",
+"Muvozanatli ovqatlaning."
+],
+"caption": "Och qolmang, to'g'ri ovqatlaning!",
+"tags": "#mif #ozish #ratsion"
+},
+{
+"type": "rank",
+"hook": "Yengil tushlik uchun 3 ta taom",
+"big": 0,
+"unit": "kcal",
+"items": [
+{
+"name": "Chuchvara",
+"kcal": 350
+},
+{
+"name": "Dimlama",
+"kcal": 300
+},
+{
+"name": "Mastava",
+"kcal": 220
+}
+],
+"lines": [
+"Uchinchi o'rinda chuchvara, 350 kaloriya.",
+"Ikkinchi o'rinda dimlama, 300 kaloriya.",
+"Birinchi o'rinda mastava, 220 kaloriya."
+],
+"caption": "Yengil tushlik, yengil kayfiyat!",
+"tags": "#reyting #tushlik #soglomovqat"
+},
+{
+"hook": "Bir bo'lak tort qancha kaloriya?",
+"big": 380,
+"unit": "kcal",
+"lines": [
+"Bir bo'lak tort taxminan 380 kaloriya.",
+"Krem va shakar kaloriyani oshiradi.",
+"Kichik bo'lak bilan cheklaning."
+],
+"caption": "Shirinlikni ham me'yorida yeyish mumkin!",
+"tags": "#tort #shirinlik #kaloriya",
+"type": "counter"
+},
+{
+"hook": "Ozishda oqsil iste'moli nima uchun muhim?",
+"big": 0,
+"unit": "kcal",
+"lines": [
+"Oqsil mushaklarni saqlashga yordam beradi.",
+"U uzoqroq to'qlik hissini beradi.",
+"Tuxum, baliq va dukkaklilarni tanlang."
+],
+"caption": "Oqsilga boy ovqatlarni ratsionga qo'shing!",
+"tags": "#oqsil #ozish #soglomovqatlanish",
+"type": "tips"
+}
 ]
