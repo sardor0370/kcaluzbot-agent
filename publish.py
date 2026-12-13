@@ -39,7 +39,8 @@ def cloudinary_upload(path, public_id):
 
 
 def _ig(method, path, **params):
-    params["access_token"] = os.environ["IG_TOKEN"]
+       params["access_token"] = os.environ["IG_TOKEN"].strip().strip('"').strip("'")
+    print("IG token uzunligi:", len(params["access_token"]), "boshi:", params["access_token"][:3])
     r = requests.request(method, f"{IG}/{path}", params=params if method == "GET" else None,
                          data=params if method != "GET" else None, timeout=120)
     if not r.ok:
