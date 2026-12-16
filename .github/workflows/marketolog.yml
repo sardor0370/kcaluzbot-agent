@@ -1,0 +1,41 @@
+name: Marketolog agent
+
+on:
+  schedule:
+    - cron: "0 3 * * *"    # har kuni 08:00 (Toshkent) - yangi senariy
+    - cron: "0 4 * * 1"    # dushanba 09:00 (Toshkent) - haftalik hisobot
+  workflow_dispatch:        # qo'lda ishga tushirish tugmasi
+    inputs:
+      command:
+        description: "daily yoki weekly"
+        default: "daily"
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - run: pip install -r marketolog_requirements.txt
+
+      - name: Marketolog ishlaydi
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_ADMIN_CHAT_ID: ${{ secrets.TG_ADMIN_CHAT_ID }}
+          CMD: ${{ github.event.inputs.command || (github.event.schedule == '0 4 * * 1' && 'weekly') || 'daily' }}
+        run: python marketolog.py "$CMD"
+
+      - name: Natijani repoga saqlash
+        run: |
+          git config user.name "marketolog-bot"
+          git config user.email "marketolog-bot@users.noreply.github.com"
+          git add scripts marketolog_state.json || true
+          git diff --cached --quiet || (git commit -m "Marketolog: yangilanish" && git pull --rebase && git push)
